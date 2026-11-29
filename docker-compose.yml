@@ -23,6 +23,7 @@ services:
       - ${XAUTHORITY:-~/.Xauthority}:/tmp/.Xauthority:ro
       - /dev:/dev
       - ./models:/app/models:ro
+      - ./data:/app/data:ro
       - ./exports:/app/exports:rw
     device_cgroup_rules:
       - 'c 81:* rmw'   # V4L2 video devices (/dev/video*)

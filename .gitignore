@@ -16,3 +16,4 @@ exports/
 install/
 log/
 build/
+*.tar

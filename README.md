@@ -81,13 +81,15 @@ El despliegue con Docker aísla todas las dependencias del sistema operativo, pr
   xhost +si:localuser:root
   ```
 
-### 2. Compilación de la Imagen
+### 2. Compilación o Carga de la Imagen
 
-Desde la raíz del proyecto:
+Desde la raíz del proyecto, para compilar la imagen:
 
 ```bash
 docker compose build
 ```
+
+*(Si se dispone del archivo precompilado offline en el SSD, puede cargarse directamente sin internet ejecutando `docker load -i tactile-defect-viewer.tar`)*
 
 ### 3. Verificación de la GPU (NVIDIA CUDA)
 
@@ -96,7 +98,7 @@ Para comprobar que el contenedor detecta la tarjeta gráfica NVIDIA y la versió
 ```bash
 docker compose run --rm viewer python3 -c "import torch; print('CUDA disponible:', torch.cuda.is_available(), '| Dispositivo:', torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU')"
 ```
-*(Deberá mostrar `CUDA disponible: True | Dispositivo: NVIDIA GeForce RTX 3060`)*
+*(Deberá mostrar `CUDA disponible: True | Dispositivo: NVIDIA GeForce RTX ...`)*
 
 ### 4. Arranque de la Interfaz Gráfica
 
@@ -109,16 +111,16 @@ docker compose up --remove-orphans
 > ```bash
 > CAMERA_DEVICE=/dev/video2 docker compose up --remove-orphans
 > ```
-En ocasiones, si tenemos más de una cámara es necesario revisar que dispositivo se ha asignado al sensor, ya que se asigna como fuera de la cámara. Para ello debes revisar desde fuera de la docker lo siguiente: 
+En ocasiones, si hay más de una cámara conectada (por ejemplo, la webcam integrada del equipo y el sensor GelSight), es necesario revisar qué dispositivo `/dev/videoX` se ha asignado al sensor. Para comprobarlo desde el host (fuera del contenedor Docker):
 ```bash
-v4l2-ctl --list-devices 
+v4l2-ctl --list-devices
 ```
-Si necestas isntalarlo solo tienes que ejecutar lo siguiente: 
+Si necesitas instalar la herramienta, ejecuta:
 ```bash
-apt-get update && apt-get isntall -y v4l-utils 
+sudo apt-get update && sudo apt-get install -y v4l-utils
 ```
 > **Nota para ordenadores sin tarjeta NVIDIA (Modo solo CPU)**:
-> Si se ejecuta en un equipo que no dispone de GPU NVIDIA, comenta las líneas `deploy:` en `docker-compose.yml` para que Docker no solicite el driver de NVIDIA. La aplicación e inferencia funcionarán en CPU de forma automática.
+> Si se ejecuta en un equipo que no dispone de GPU NVIDIA, comenta el bloque `deploy:` en `docker-compose.yml` para que Docker no solicite el driver de NVIDIA. La aplicación e inferencia funcionarán en CPU de forma automática.
 
 ---
 

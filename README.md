@@ -109,7 +109,14 @@ docker compose up --remove-orphans
 > ```bash
 > CAMERA_DEVICE=/dev/video2 docker compose up --remove-orphans
 > ```
-
+En ocasiones, si tenemos más de una cámara es necesario revisar que dispositivo se ha asignado al sensor, ya que se asigna como fuera de la cámara. Para ello debes revisar desde fuera de la docker lo siguiente: 
+```bash
+v4l2-ctl --list-devices 
+```
+Si necestas isntalarlo solo tienes que ejecutar lo siguiente: 
+```bash
+apt-get update && apt-get isntall -y v4l-utils 
+```
 > **Nota para ordenadores sin tarjeta NVIDIA (Modo solo CPU)**:
 > Si se ejecuta en un equipo que no dispone de GPU NVIDIA, comenta las líneas `deploy:` en `docker-compose.yml` para que Docker no solicite el driver de NVIDIA. La aplicación e inferencia funcionarán en CPU de forma automática.
 

@@ -39,7 +39,7 @@ La aplicación requiere los siguientes pesos preentrenados dentro de la carpeta 
 
 | Modelo / Tarea | Archivo en el Host | Tamaño aprox. | Descripción |
 | --- | --- | --- | --- |
-| **YOLO12n-seg** | `models/yolo12/best.pt` | ~5.8 MB | Segmentación de instancias ligera y de alta velocidad. |
+| **YOLO12n-seg** | `models/yolo12_retrain/best.pt` | ~5.8 MB | Segmentación de instancias ligera y de alta velocidad. |
 | **YOLO26n-seg** | `models/yolo26/best.pt` | ~6.3 MB | Segmentación de instancias de defectología táctil. |
 | **RF-DETR** | `models/checkpoint_best_ema.pt` | ~389 MB | Detector Transformer de alta precisión para defectos complejos. |
 | **ResNet18** | `models/checkpoint_epoch_49.pth.tar` | ~129 MB | Clasificador convolucional multiclase de defectos superficiales. |
@@ -62,7 +62,7 @@ grep -rn "version https://git-lfs" models/
   ```
 - O verifique los tamaños con:
   ```bash
-  ls -lh models/ models/yolo12/ models/yolo26/
+  ls -lh models/ models/yolo12_retrain/ models/yolo26/
   ```
 
 ---

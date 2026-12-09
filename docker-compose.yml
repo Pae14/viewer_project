@@ -22,12 +22,16 @@ services:
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
       - ${XAUTHORITY:-~/.Xauthority}:/tmp/.Xauthority:ro
       - /dev:/dev
+      - ./docker/overrides/config.py:/app/config.py:ro
+      - ./docker/overrides/main.py:/app/main.py:ro
+      - ./docker/overrides/workers.py:/app/workers.py:ro
       - ./models:/app/models:ro
       - ./data:/app/data:ro
       - ./exports:/app/exports:rw
     device_cgroup_rules:
       - 'c 81:* rmw'   # V4L2 video devices (/dev/video*)
       - 'c 189:* rmw'  # USB devices
+    # Para usar GPU NVIDIA, arrancar con: docker compose -f docker-compose.yml -f docker-compose.gpu.yml up
     deploy:
       resources:
         reservations:

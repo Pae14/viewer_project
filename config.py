@@ -10,7 +10,7 @@ import os
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PARENT_DIR = os.path.dirname(BASE_DIR)
 
-YOLO12_PATH    = os.path.join(BASE_DIR, 'models', 'yolo12', 'best.pt')
+YOLO12_PATH    = os.path.join(BASE_DIR, 'models', 'yolo12_retrain', 'best.pt')
 YOLO26_PATH    = os.path.join(BASE_DIR, 'models', 'yolo26', 'best.pt')
 RFDETR_PATH    = os.path.join(BASE_DIR, 'models', 'checkpoint_best_ema.pt')
 RESNET_PATH    = os.path.join(BASE_DIR, 'models', 'checkpoint_epoch_49.pth.tar')
